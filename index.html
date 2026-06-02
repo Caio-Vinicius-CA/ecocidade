@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCidade – Vida Terrestre | ODS 15</title>
+  <meta name="description" content="Plataforma de monitoramento ambiental para plantio de árvores nativas e preservação de áreas verdes urbanas." />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════ WELCOME SCREEN ═══════════════ -->
+<div id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-content">
+    <div class="welcome-logo">
+      <span class="leaf-icon">🌿</span>
+    </div>
+    <h1 class="welcome-title">EcoCidade</h1>
+    <p class="welcome-sub">Plataforma de Monitoramento Ambiental</p>
+    <div class="welcome-bar"><div class="welcome-bar-fill"></div></div>
+    <p class="welcome-loading-text">Carregando ecossistema...</p>
+  </div>
+</div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#inicio" class="nav-brand">
+      <span class="brand-icon">🌿</span>
+      <span class="brand-name">EcoCidade</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio" class="nav-link active">Início</a></li>
+      <li><a href="#catalogo" class="nav-link">Espécies</a></li>
+      <li><a href="#registro" class="nav-link">Registrar</a></li>
+      <li><a href="#mapa" class="nav-link">Mapa</a></li>
+      <li><a href="#monitoramento" class="nav-link">Monitor</a></li>
+      <li><a href="#alertas" class="nav-link">Alertas</a></li>
+      <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+      <li><a href="#ranking" class="nav-link">Ranking</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-dark-mode" id="darkModeBtn" title="Alternar tema">
+        <span class="dm-icon">🌙</span>
+      </button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="inicio" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content fade-in">
+    <div class="ods-badge">
+      <span>🌍</span> ODS 15 – Vida Terrestre
+    </div>
+    <h1 class="hero-title">
+      Cuide da<br><em>Floresta Urbana</em>
+    </h1>
+    <p class="hero-desc">
+      Registre, monitore e preserve árvores nativas brasileiras.<br>
+      Cada muda plantada é um passo para um futuro mais verde.
+    </p>
+    <div class="hero-actions">
+      <a href="#registro" class="btn btn-primary">
+        <span>🌱</span> Registrar Árvore
+      </a>
+      <a href="#catalogo" class="btn btn-outline">
+        <span>📖</span> Ver Catálogo
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num" data-target="0" id="heroTreeCount">0</span>
+        <span class="hstat-label">Árvores</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-num" data-target="0" id="heroUserCount">0</span>
+        <span class="hstat-label">Participantes</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-num" data-target="10" id="heroSpeciesCount">0</span>
+        <span class="hstat-label">Espécies</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ═══════════════ ODS BANNER ═══════════════ -->
+<section class="ods-banner">
+  <div class="container">
+    <div class="ods-grid">
+      <div class="ods-info fade-in">
+        <h2 class="section-title">ODS 15 — Vida Terrestre</h2>
+        <p>A <strong>Agenda 2030 da ONU</strong> estabelece 17 Objetivos de Desenvolvimento Sustentável. O ODS 15 busca proteger, restaurar e promover o uso sustentável de ecossistemas terrestres, gerir florestas de forma sustentável, combater a desertificação e deter a degradação da terra.</p>
+        <ul class="ods-goals">
+          <li>🌲 Restaurar florestas degradadas</li>
+          <li>🦋 Proteger a biodiversidade</li>
+          <li>🌱 Fomentar o plantio de nativas</li>
+          <li>🌍 Combater desertificação</li>
+        </ul>
+      </div>
+      <div class="ods-cards fade-in">
+        <div class="ods-card">
+          <span class="ods-card-icon">🌳</span>
+          <strong>15%</strong>
+          <p>do planeta perdeu cobertura vegetal desde 1990</p>
+        </div>
+        <div class="ods-card">
+          <span class="ods-card-icon">🐾</span>
+          <strong>1M+</strong>
+          <p>espécies ameaçadas de extinção no mundo</p>
+        </div>
+        <div class="ods-card">
+          <span class="ods-card-icon">💚</span>
+          <strong>3T</strong>
+          <p>árvores precisam ser plantadas até 2050</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CATÁLOGO ═══════════════ -->
+<section id="catalogo" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Catálogo de Espécies Nativas</h2>
+      <p class="section-sub">Conheça as árvores que fazem parte do nosso projeto de reflorestamento urbano</p>
+    </div>
+    <div class="catalogo-controls fade-in">
+      <input type="text" id="searchEspecies" class="input-search" placeholder="🔍 Pesquisar por nome..." />
+      <select id="filterBioma" class="input-select">
+        <option value="">Todos os Biomas</option>
+        <option value="Cerrado">Cerrado</option>
+        <option value="Mata Atlântica">Mata Atlântica</option>
+        <option value="Amazônia">Amazônia</option>
+        <option value="Caatinga">Caatinga</option>
+      </select>
+      <select id="sortEspecies" class="input-select">
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+      </select>
+    </div>
+    <div class="especies-grid" id="especiesGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ REGISTRO ═══════════════ -->
+<section id="registro" class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Registrar Árvore</h2>
+      <p class="section-sub">Cada árvore plantada conta. Registre sua contribuição ao meio ambiente.</p>
+    </div>
+    <div class="registro-layout fade-in">
+      <div class="registro-form-wrap">
+        <form id="registroForm" class="registro-form" novalidate>
+          <input type="hidden" id="editId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="responsavel">👤 Responsável</label>
+              <input type="text" id="responsavel" placeholder="Seu nome completo" required />
+            </div>
+            <div class="form-group">
+              <label for="especieReg">🌳 Espécie</label>
+              <input list="especiesList" type="text" id="especieReg" placeholder="Digite ou selecione a espécie" required />
+              <datalist id="especiesList"></datalist>
+            </div>
+            <div class="form-group">
+              <label for="local">📍 Local do Plantio</label>
+              <input type="text" id="local" placeholder="Ex: Parque Municipal, Rua das Flores" required />
+            </div>
+            <div class="form-group">
+              <label for="data">📅 Data de Plantio</label>
+              <input type="date" id="data" required />
+            </div>
+            <div class="form-group">
+              <label for="altura">📏 Altura Atual (cm)</label>
+              <input type="number" id="altura" placeholder="Ex: 45" min="1" max="5000" required />
+            </div>
+            <div class="form-group">
+              <label for="status">💊 Status</label>
+              <select id="status">
+                <option value="Saudável">✅ Saudável</option>
+                <option value="Em Crescimento">🌱 Em Crescimento</option>
+                <option value="Necessita Irrigação">💧 Necessita Irrigação</option>
+                <option value="Requer Atenção">⚠️ Requer Atenção</option>
+              </select>
+            </div>
+            <div class="form-group form-group-full">
+              <label for="lat">🗺️ Latitude (opcional)</label>
+              <input type="number" id="lat" placeholder="-23.5505" step="any" />
+            </div>
+            <div class="form-group form-group-full">
+              <label for="lng">🗺️ Longitude (opcional)</label>
+              <input type="number" id="lng" placeholder="-46.6333" step="any" />
+            </div>
+            <div class="form-group form-group-full">
+              <label for="obs">📝 Observações</label>
+              <textarea id="obs" placeholder="Descreva condições especiais, solo, contexto..." rows="3"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span>🌱</span> Cadastrar Árvore
+            </button>
+            <button type="button" class="btn btn-ghost" id="cancelEdit" style="display:none">Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <div class="registro-lista-wrap">
+        <div class="lista-header">
+          <h3>Árvores Cadastradas</h3>
+          <input type="text" id="searchArvores" class="input-search" placeholder="🔍 Buscar..." />
+        </div>
+        <div id="arvoresList" class="arvores-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MAPA ═══════════════ -->
+<section id="mapa" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Mapa Interativo</h2>
+      <p class="section-sub">Visualize onde cada árvore foi plantada na cidade</p>
+    </div>
+    <div id="map" class="map-container fade-in"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ MONITORAMENTO ═══════════════ -->
+<section id="monitoramento" class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Monitoramento</h2>
+      <p class="section-sub">Acompanhe o crescimento e saúde de cada árvore cadastrada</p>
+    </div>
+    <div id="monitorGrid" class="monitor-grid fade-in"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ ALERTAS ═══════════════ -->
+<section id="alertas" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Central de Alertas</h2>
+      <p class="section-sub">Lembretes inteligentes para cuidar das suas árvores</p>
+    </div>
+    <div class="clima-widget fade-in" id="climaWidget">
+      <div class="clima-loading" id="climaLoading">
+        <span class="spin">🌀</span> Carregando dados climáticos...
+      </div>
+      <div class="clima-data" id="climaData" style="display:none"></div>
+    </div>
+    <div id="alertasGrid" class="alertas-grid fade-in"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<section id="dashboard" class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Dashboard Sustentável</h2>
+      <p class="section-sub">Acompanhe o impacto real da nossa iniciativa</p>
+    </div>
+    <div class="dash-kpis fade-in">
+      <div class="kpi-card">
+        <span class="kpi-icon">🌳</span>
+        <span class="kpi-num" id="kpiTrees">0</span>
+        <span class="kpi-label">Árvores Totais</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">👥</span>
+        <span class="kpi-num" id="kpiUsers">0</span>
+        <span class="kpi-label">Participantes</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">🌿</span>
+        <span class="kpi-num" id="kpiSpecies">0</span>
+        <span class="kpi-label">Espécies</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">☁️</span>
+        <span class="kpi-num" id="kpiCO2">0 kg</span>
+        <span class="kpi-label">CO₂ Absorvido</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">📅</span>
+        <span class="kpi-num" id="kpiMonth">0</span>
+        <span class="kpi-label">Plantadas este Mês</span>
+      </div>
+    </div>
+    <div class="charts-grid fade-in">
+      <div class="chart-card">
+        <h3>Espécies Mais Plantadas</h3>
+        <canvas id="chartEspecies"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Árvores por Mês</h3>
+        <canvas id="chartMeses"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Participação dos Usuários</h3>
+        <canvas id="chartUsuarios"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ RANKING ═══════════════ -->
+<section id="ranking" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Ranking Comunitário</h2>
+      <p class="section-sub">Celebramos cada plantador — o planeta agradece</p>
+    </div>
+    <div id="rankingList" class="ranking-list fade-in"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ INDICADORES ═══════════════ -->
+<section class="section section-alt indicadores">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Por que Plantar Árvores?</h2>
+      <p class="section-sub">Cada árvore nativa é um ecossistema completo</p>
+    </div>
+    <div class="indicadores-grid fade-in">
+      <div class="ind-card">
+        <div class="ind-icon">🌡️</div>
+        <h3>Redução de Temperatura</h3>
+        <p>Árvores urbanas podem reduzir a temperatura local em até <strong>8°C</strong>, combatendo ilhas de calor.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">💨</div>
+        <h3>Absorção de CO₂</h3>
+        <p>Uma árvore adulta absorve em média <strong>22 kg de CO₂</strong> por ano, purificando o ar da cidade.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">💧</div>
+        <h3>Ciclo da Água</h3>
+        <p>Cada árvore retém até <strong>400 litros</strong> de água no solo, evitando enchentes e erosão.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">🐝</div>
+        <h3>Biodiversidade</h3>
+        <p>Uma árvore nativa pode abrigar mais de <strong>500 espécies</strong> de insetos, aves e mamíferos.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">🧠</div>
+        <h3>Saúde Mental</h3>
+        <p>Estudos mostram que áreas verdes reduzem o estresse em <strong>71%</strong> dos moradores urbanos.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">💰</div>
+        <h3>Valorização Urbana</h3>
+        <p>Ruas arborizadas valorizam imóveis em até <strong>15%</strong> e reduzem gastos com energia elétrica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="brand-icon">🌿</span>
+        <span class="brand-name">EcoCidade</span>
+        <p>Plataforma de monitoramento ambiental para a preservação da vida terrestre. ODS 15 – Agenda 2030.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <a href="#inicio">Início</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#registro">Registrar</a>
+        <a href="#mapa">Mapa</a>
+        <a href="#dashboard">Dashboard</a>
+      </div>
+      <div class="footer-tech">
+        <h4>Tecnologias</h4>
+        <span class="tech-tag">HTML5</span>
+        <span class="tech-tag">CSS3</span>
+        <span class="tech-tag">JavaScript ES6</span>
+        <span class="tech-tag">Leaflet.js</span>
+        <span class="tech-tag">Chart.js</span>
+        <span class="tech-tag">OpenWeather</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EcoCidade · Desenvolvido com 💚 para o planeta · ODS 15 – Vida Terrestre</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ MODAL ESPÉCIE ═══════════════ -->
+<div id="especieModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Fechar">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONFIRM MODAL ═══════════════ -->
+<div id="confirmModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="confirmOverlay"></div>
+  <div class="modal-box modal-box-sm">
+    <h3>⚠️ Confirmar Exclusão</h3>
+    <p>Tem certeza que deseja excluir este registro? Esta ação não pode ser desfeita.</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="confirmYes">Excluir</button>
+      <button class="btn btn-ghost" id="confirmNo">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ UPDATE HEIGHT MODAL ═══════════════ -->
+<div id="updateModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="updateOverlay"></div>
+  <div class="modal-box modal-box-sm">
+    <h3>📏 Atualizar Crescimento</h3>
+    <div class="form-group">
+      <label for="newAltura">Nova Altura (cm)</label>
+      <input type="number" id="newAltura" placeholder="Ex: 80" min="1" max="5000" />
+    </div>
+    <div class="form-group">
+      <label for="newStatus">Novo Status</label>
+      <select id="newStatus">
+        <option value="Saudável">✅ Saudável</option>
+        <option value="Em Crescimento">🌱 Em Crescimento</option>
+        <option value="Necessita Irrigação">💧 Necessita Irrigação</option>
+        <option value="Requer Atenção">⚠️ Requer Atenção</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="updateConfirm">Atualizar</button>
+      <button class="btn btn-ghost" id="updateCancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TOAST CONTAINER ═══════════════ -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Scripts -->
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

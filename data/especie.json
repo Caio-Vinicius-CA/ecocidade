@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "nome": "Ipê Amarelo",
+    "cientifico": "Handroanthus albus",
+    "descricao": "Árvore símbolo do Brasil, conhecida por sua exuberante floração amarela que ocorre geralmente entre julho e agosto, quando a árvore perde suas folhas. Pode atingir até 20 metros de altura.",
+    "beneficios": "Atração de polinizadores, fornece sombra generosa, purifica o ar urbano, reduz ilhas de calor, abrigo para fauna silvestre.",
+    "crescimento": "8 a 12 anos para floração plena",
+    "bioma": "Cerrado",
+    "pexels_query": "yellow ipe tree brazil flowering",
+    "co2": 22,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Tabebuia_alba.jpg/320px-Tabebuia_alba.jpg"
+  },
+  {
+    "id": 2,
+    "nome": "Pau-Brasil",
+    "cientifico": "Paubrasilia echinata",
+    "descricao": "Árvore que deu nome ao nosso país, é símbolo nacional e espécie ameaçada de extinção. Sua madeira avermelhada era usada para fazer tintura e instrumentos musicais.",
+    "beneficios": "Preservação histórica e cultural, madeira nobre, refúgio para pássaros, estabilização do solo em encostas.",
+    "crescimento": "15 a 20 anos para maturidade",
+    "bioma": "Mata Atlântica",
+    "pexels_query": "pau brasil tree atlantic forest",
+    "co2": 18,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Brazilwood_flowers.jpg/320px-Brazilwood_flowers.jpg"
+  },
+  {
+    "id": 3,
+    "nome": "Açaizeiro",
+    "cientifico": "Euterpe oleracea",
+    "descricao": "Palmeira nativa da Amazônia, produtora do famoso fruto açaí. Cresce em touceiras às margens de rios e igarapés, sendo fundamental para a economia local e biodiversidade.",
+    "beneficios": "Produção de alimento, fixação de carbono, proteção de margens de rios, sustento de comunidades ribeirinhas.",
+    "crescimento": "3 a 4 anos para produção de frutos",
+    "bioma": "Amazônia",
+    "pexels_query": "acai palm tree amazon",
+    "co2": 15,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Acai_Euterpe_oleracea.jpg/320px-Acai_Euterpe_oleracea.jpg"
+  },
+  {
+    "id": 4,
+    "nome": "Jacarandá-da-Bahia",
+    "cientifico": "Dalbergia nigra",
+    "descricao": "Espécie madeireira nobre da Mata Atlântica, ameaçada de extinção pelo desmatamento histórico. Possui flores lilás delicadas e madeira escura valorizada internacionalmente.",
+    "beneficios": "Conservação da biodiversidade, habitat para fauna, madeira sustentável, flores atrativas para abelhas nativas.",
+    "crescimento": "20 a 30 anos para maturidade",
+    "bioma": "Mata Atlântica",
+    "pexels_query": "jacaranda purple flowers brazil tree",
+    "co2": 25,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Dalbergia_nigra_-_jacaranda_da_bahia.jpg/320px-Dalbergia_nigra_-_jacaranda_da_bahia.jpg"
+  },
+  {
+    "id": 5,
+    "nome": "Buriti",
+    "cientifico": "Mauritia flexuosa",
+    "descricao": "A árvore da vida do Cerrado! O Buriti é fundamental para a sobrevivência das veredas, ecossistemas de brejo que mantêm a água no Cerrado durante as secas.",
+    "beneficios": "Manutenção de nascentes e veredas, produção de frutos nutritivos, habitat crítico para fauna, estabilização de solos úmidos.",
+    "crescimento": "10 a 15 anos para frutificação",
+    "bioma": "Cerrado",
+    "pexels_query": "buriti palm cerrado brazil",
+    "co2": 20,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Mauritia_flexuosa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-199.jpg/320px-Mauritia_flexuosa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-199.jpg"
+  },
+  {
+    "id": 6,
+    "nome": "Angico-Vermelho",
+    "cientifico": "Anadenanthera colubrina",
+    "descricao": "Árvore de grande porte típica da Caatinga e do Cerrado. Possui casca com tanino medicinal e flores brancas perfumadas. Fundamental para a recomposição de matas ciliares.",
+    "beneficios": "Recuperação de áreas degradadas, uso medicinal da casca, abrigo e alimento para fauna silvestre, fixação de nitrogênio no solo.",
+    "crescimento": "5 a 8 anos para estabelecimento",
+    "bioma": "Caatinga",
+    "pexels_query": "angico tree caatinga northeastern brazil",
+    "co2": 28,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Anadenanthera_colubrina_-_Starr_-_060827-8688.jpg/320px-Anadenanthera_colubrina_-_Starr_-_060827-8688.jpg"
+  },
+  {
+    "id": 7,
+    "nome": "Embaúba",
+    "cientifico": "Cecropia pachystachya",
+    "descricao": "Pioneira essencial para a regeneração florestal. Cresce rapidamente em áreas degradadas, sendo a primeira árvore a colonizar clareiras e terrenos abandonados da Mata Atlântica.",
+    "beneficios": "Recuperação rápida de áreas degradadas, alimento essencial para preguiças e pássaros, sombreamento inicial para outras espécies.",
+    "crescimento": "1 a 3 anos (crescimento rápido)",
+    "bioma": "Mata Atlântica",
+    "pexels_query": "cecropia tree tropical forest pioneer",
+    "co2": 12,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Cecropia_pachystachya_leaf.jpg/320px-Cecropia_pachystachya_leaf.jpg"
+  },
+  {
+    "id": 8,
+    "nome": "Pequi",
+    "cientifico": "Caryocar brasiliense",
+    "descricao": "Árvore símbolo do Cerrado, produtora do famoso fruto pequi. Considerada sagrada por povos indígenas do Brasil Central, é protegida por lei em Minas Gerais e Goiás.",
+    "beneficios": "Produção de alimento nutritivo, oleaginosa natural, abrigo para fauna, resistência às queimadas, manutenção da cultura sertaneja.",
+    "crescimento": "8 a 10 anos para frutificação",
+    "bioma": "Cerrado",
+    "pexels_query": "pequi fruit cerrado tree brazil",
+    "co2": 16,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Pequi.jpg/320px-Pequi.jpg"
+  },
+  {
+    "id": 9,
+    "nome": "Aroeira-do-Sertão",
+    "cientifico": "Myracrodruon urundeuva",
+    "descricao": "Uma das árvores mais resistentes do Brasil, suportando secas prolongadas da Caatinga. Sua madeira extremamente durável é usada em construções há séculos.",
+    "beneficios": "Extrema resistência à seca, proteção do solo em regiões áridas, uso medicinal, madeira durável, habitat para fauna da Caatinga.",
+    "crescimento": "15 a 25 anos para maturidade",
+    "bioma": "Caatinga",
+    "pexels_query": "aroeira tree caatinga drought resistant",
+    "co2": 30,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Myracrodruon_urundeuva_-_Resende_Costa.jpg/320px-Myracrodruon_urundeuva_-_Resende_Costa.jpg"
+  },
+  {
+    "id": 10,
+    "nome": "Andiroba",
+    "cientifico": "Carapa guianensis",
+    "descricao": "Árvore majestosa da Amazônia com sementes oleosas de alto valor medicinal e cosmético. O óleo de andiroba é usado há séculos por povos indígenas para repelente natural e cicatrização.",
+    "beneficios": "Óleo medicinal e cosmético, repelente natural de insetos, madeira resistente, habitat para fauna amazônica, renda para comunidades extrativistas.",
+    "crescimento": "10 a 15 anos para produção de sementes",
+    "bioma": "Amazônia",
+    "pexels_query": "andiroba amazon tree tropical",
+    "co2": 35,
+    "imagem": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Carapa_guianensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-027.jpg/320px-Carapa_guianensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-027.jpg"
+  }
+]
